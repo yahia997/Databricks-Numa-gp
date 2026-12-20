@@ -1,4 +1,11 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# dependencies = [
+#   "huggingface_hub",
+# ]
+# ///
 # MAGIC %md
 # MAGIC ## Loads models from hugging face to models volume in numa project
 
