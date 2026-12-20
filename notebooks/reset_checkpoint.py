@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC ## To reset checkpoints for testing and development
 # MAGIC Also can be used at some cases in production if needed
