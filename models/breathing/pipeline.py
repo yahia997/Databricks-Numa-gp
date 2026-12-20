@@ -6,10 +6,10 @@ from typing import Dict, Iterable, Optional
 
 import numpy as np
 
-from vision.modules.breathing.config import BreathingConfig
-from vision.modules.breathing.model import BreathingModel
-from vision.modules.breathing.postprocessing import BreathingPostprocessor
-from vision.modules.breathing.preprocessing import BreathingPreprocessor, PreprocessedVideo
+from .config import BreathingConfig
+from .model import BreathingModel
+from .postprocessing import BreathingPostprocessor
+from .preprocessing import BreathingPreprocessor, PreprocessedVideo
 
 
 class BreathingPipeline:

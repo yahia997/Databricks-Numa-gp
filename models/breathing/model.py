@@ -12,8 +12,8 @@ from pathlib import Path
 import numpy as np
 import onnxruntime as ort
 
-from vision.modules.breathing.config import ORT_INTER_THREADS, ORT_INTRA_THREADS
-from vision.modules.breathing.exceptions import ModelNotFoundError
+from .config import ORT_INTER_THREADS, ORT_INTRA_THREADS
+from .exceptions import ModelNotFoundError
 
 
 class BreathingModel:

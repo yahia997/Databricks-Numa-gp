@@ -25,8 +25,8 @@ from typing import Callable, Iterable, Iterator, Tuple
 import cv2
 import numpy as np
 
-from vision.modules.breathing.config import BreathingConfig
-from vision.modules.breathing.exceptions import FlowMethodUnavailableError, InvalidVideoError
+from .config import BreathingConfig
+from .exceptions import FlowMethodUnavailableError, InvalidVideoError
 
 FlowFn = Callable[[np.ndarray, np.ndarray], np.ndarray]
 
