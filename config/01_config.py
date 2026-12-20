@@ -17,8 +17,8 @@
 # All those are parameter (variables) shared across the project
 dbutils.widgets.text("catalog", "workspace", "1. Unity Catalog")
 dbutils.widgets.text("schema", "numa", "2. Schema Name")
-dbutils.widgets.text("kafka_servers", "hcrnu-197-135-1-193.run.pinggy-free.link:34737", "3. Kafka Bootstrap Servers")
-dbutils.widgets.text("schema_registry_url", "https://qdele-197-135-1-193.run.pinggy-free.link", "4. Schema Registry URL")
+dbutils.widgets.text("kafka_servers", "hfbht-197-135-1-193.run.pinggy-free.link:38991", "3. Kafka Bootstrap Servers")
+dbutils.widgets.text("schema_registry_url", "https://azwsf-197-135-1-193.run.pinggy-free.link", "4. Schema Registry URL")
 
 # COMMAND ----------
 

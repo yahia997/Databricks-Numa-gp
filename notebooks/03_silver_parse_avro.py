@@ -20,15 +20,10 @@ cfg = get_topic_config(topic_key)
 
 # COMMAND ----------
 
-if not SCHEMA_REGISTRY_URL:
-    raise ValueError("Paste your active Schema Registry HTTPS URL into the 'schema_registry_url' widget.")
+from lib.crud_kafka import kafka_connection_test
 
-# COMMAND ----------
-
-# quick check every thing is working
-subjects = requests.get(f"{SCHEMA_REGISTRY_URL}/subjects", timeout=15).json()
-print("Schema Registry subjects:", subjects)
-print(f"Decoding '{cfg['bronze_table']}' -> '{cfg['silver_table']}' using subject '{cfg['subject']}'")
+# Ensure schema registry is loaded
+kafka_connection_test(KAFKA_SERVERS, SCHEMA_REGISTRY_URL)
 
 # COMMAND ----------
 
@@ -85,15 +80,10 @@ silver_df = (
 
 # COMMAND ----------
 
-query = (
-    silver_df.writeStream.format("delta")
-    .outputMode("append")
-    .option("checkpointLocation", cfg["silver_checkpoint"])
-    .option("mergeSchema", "true")
-    .trigger(availableNow=True)
-    .toTable(cfg["silver_table"])
-)
-query.awaitTermination()
+
+from lib.crud_delta_table import write_to_delta_table 
+
+query = write_to_delta_table(silver_df, cfg["silver_table"], cfg["silver_checkpoint"])
 
 # COMMAND ----------
 
